@@ -1,121 +1,100 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
+import Navbar from './components/Navbar.jsx'
+import Dashboard from './pages/Dashboard.jsx'
+import CropRecommendation from './pages/CropRecommendation.jsx'
+import ClimateSimulation from './pages/ClimateSimulation.jsx'
+import Analysis from './pages/Analysis.jsx'
+
+const pageTitles = {
+  dashboard: 'Farm Dashboard',
+  crops: 'Crop Recommendation',
+  simulation: 'Climate Simulation',
+  analysis: 'Climate Analysis',
+}
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [page, setPage] = useState('dashboard')
+  const [mobileNavOpen, setMobileNavOpen] = useState(false)
+  const [activeTab, setActiveTab] = useState('Overview')
+
+  const navigate = (nextPage) => {
+    setPage(nextPage)
+    setMobileNavOpen(false)
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
+    <div className="agri-app">
+      <Navbar
+        page={page}
+        onNavigate={navigate}
+        isOpen={mobileNavOpen}
+        onClose={() => setMobileNavOpen(false)}
+      />
+      {mobileNavOpen && (
         <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+          aria-label="Close navigation"
+          className="agri-nav-scrim"
+          onClick={() => setMobileNavOpen(false)}
+        />
+      )}
+      <main className="agri-main">
+        <header className="agri-topbar">
+          <div className="agri-topbar-location">
+            <button
+              aria-label="Open navigation"
+              className="agri-menu-toggle"
+              onClick={() => setMobileNavOpen(true)}
+            >
+              <span />
+              <span />
+              <span />
+            </button>
+            <button className="agri-location-pill">
+              <span className="agri-pin">⌖</span>
+              <span>
+                <strong>Green Valley Sector 4B</strong>
+                <small>Central Highlands</small>
+              </span>
+              <span className="agri-chevron">⌄</span>
+            </button>
+            <span className="agri-weather-pill">
+              <span>☀</span> 24°C Partly Cloudy · 68% Humidity
+            </span>
+            <span className="agri-model-pill">
+              <span className="agri-status-dot" />
+              AgriSense-ML v2.4 Active
+            </span>
+          </div>
+          <div className="agri-topbar-tools">
+            <label className="agri-search">
+              <span>⌕</span>
+              <input aria-label="Search" placeholder="Search parcels, telemetry, models..." />
+              <kbd>⌘K</kbd>
+            </label>
+            <button className="agri-notification" aria-label="Notifications">
+              ♧<i />
+            </button>
+          </div>
+        </header>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+        <div className="agri-page-wrap">
+          {page === 'dashboard' && (
+            <Dashboard activeTab={activeTab} onTabChange={setActiveTab} onNavigate={navigate} />
+          )}
+          {page === 'crops' && <CropRecommendation />}
+          {page === 'simulation' && <ClimateSimulation />}
+          {page === 'analysis' && <Analysis />}
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        <footer className="agri-footer">
+          <span>◈ AgriSense AI Project Prototype · Built with Python &amp; scikit-learn · Sample Regional Data</span>
+          <span>Illustrative enterprise prototype data calibrated for demonstration purposes</span>
+        </footer>
+      </main>
+      <span className="sr-only" aria-live="polite">
+        {pageTitles[page]}
+      </span>
+    </div>
   )
 }
 
