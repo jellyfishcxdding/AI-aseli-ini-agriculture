@@ -5,12 +5,20 @@ import Dashboard from './pages/Dashboard.jsx'
 import CropRecommendation from './pages/CropRecommendation.jsx'
 import ClimateSimulation from './pages/ClimateSimulation.jsx'
 import Analysis from './pages/Analysis.jsx'
+import YieldPrediction from './pages/YieldPrediction.jsx'
+import PlantingPlanner from './pages/PlantingPlanner.jsx'
+import CropComparison from './pages/CropComparison.jsx'
+import Settings from './pages/Settings.jsx'
 
 const pageTitles = {
   dashboard: 'Farm Dashboard',
   crops: 'Crop Recommendation',
   simulation: 'Climate Simulation',
   analysis: 'Climate Analysis',
+  yield: 'Harvest Yield Prediction',
+  planner: 'Seasonal Planting Planner',
+  comparison: 'Multi-Crop Comparison',
+  settings: 'Farm & System Settings',
 }
 
 function App() {
@@ -63,7 +71,7 @@ function App() {
             </span>
             <span className="agri-model-pill">
               <span className="agri-status-dot" />
-              AgriSense-ML v2.4 Active
+              AI Model Ready
             </span>
           </div>
           <div className="agri-topbar-tools">
@@ -85,8 +93,12 @@ function App() {
           {page === 'crops' && <CropRecommendation />}
           {page === 'simulation' && <ClimateSimulation />}
           {page === 'analysis' && <Analysis />}
+          {page === 'yield' && <YieldPrediction />}
+          {page === 'planner' && <PlantingPlanner />}
+          {page === 'comparison' && <CropComparison />}
+          {page === 'settings' && <Settings />}
         </div>
-        <footer className="agri-footer">
+        <footer className={`agri-footer${['yield', 'planner', 'comparison', 'settings'].includes(page) ? ' agri-footer--new' : ''}`}>
           <span>◈ AgriSense AI Project Prototype · Built with Python &amp; scikit-learn · Sample Regional Data</span>
           <span>Illustrative enterprise prototype data calibrated for demonstration purposes</span>
         </footer>

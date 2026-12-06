@@ -5,15 +5,15 @@ const navigation = [
       { id: 'dashboard', title: 'Dashboard', icon: '▦' },
       { id: 'crops', title: 'Crop Recommendation', icon: '♧' },
       { id: 'analysis', title: 'Climate Analysis', icon: '◉' },
-      { id: 'disabled-yield', title: 'Yield Prediction', icon: '⌁', disabled: true },
-      { id: 'disabled-planting', title: 'Planting Planner', icon: '▤', disabled: true },
+      { id: 'yield', title: 'Yield Prediction', icon: '⌁' },
+      { id: 'planner', title: 'Planting Planner', icon: '▤' },
     ],
   },
   {
     label: 'ANALYTICS',
     links: [
       { id: 'simulation', title: 'Climate Simulation', icon: '◌' },
-      { id: 'disabled-comparison', title: 'Crop Comparison', icon: '⌘', disabled: true },
+      { id: 'comparison', title: 'Crop Comparison', icon: '⌘' },
     ],
   },
 ]
@@ -53,7 +53,11 @@ function Navbar({ page, onNavigate, isOpen, onClose }) {
       </nav>
 
       <div className="agri-sidebar-bottom">
-        <button className="agri-settings" disabled>
+        <button
+          className={`agri-settings${page === 'settings' ? ' is-active' : ''}`}
+          onClick={() => onNavigate('settings')}
+          aria-current={page === 'settings' ? 'page' : undefined}
+        >
           <span aria-hidden="true">⚙</span> Settings
         </button>
         <div className="agri-user">
