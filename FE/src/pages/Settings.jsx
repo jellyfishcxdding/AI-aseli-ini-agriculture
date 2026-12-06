@@ -7,7 +7,7 @@ const initialSettings = {
   units: 'Metric (°C, mm, kg/ha, t/ha)',
 }
 
-function Settings() {
+function Settings() { 
   const [settings, setSettings] = useState(initialSettings)
   const [saved, setSaved] = useState(false)
   const [reset, setReset] = useState(false)
