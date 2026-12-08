@@ -5,6 +5,7 @@
   --green-600:#1d7466; --green-500:#2e8e7d; --mint:#edf5f1;
   --cream:#f6f8f5; --line:#dde6df; --ink:#18312b; --muted:#718078;
   --yellow:#eebc62; --orange:#d57e57; --red:#c75b57;
+  --sidebar-width: 288px;
 }
 * { box-sizing:border-box; }
 body { margin:0; min-width:320px; background:var(--cream); color:var(--ink); font-family:'DM Sans',Arial,sans-serif; }
@@ -12,16 +13,16 @@ button,input { font:inherit; }
 button { cursor:pointer; }
 .sr-only { position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
 .agri-app { min-height:100vh; }
-.agri-sidebar { position:fixed; z-index:40; inset:0 auto 0 0; width:288px; background:linear-gradient(180deg,#06483f,#063e37); color:white; display:flex; flex-direction:column; }
+.agri-sidebar { position:fixed; z-index:40; inset:0 auto 0 0; width:var(--sidebar-width, 288px); background:linear-gradient(180deg,#06483f,#063e37); color:white; display:flex; flex-direction:column; }
 .agri-brand { height:64px; display:flex; align-items:center; gap:10px; padding:0 20px; border-bottom:1px solid rgba(255,255,255,.09); }
 .agri-brand-mark { width:42px;height:42px;border:1px solid rgba(255,255,255,.18);border-radius:8px;display:grid;place-items:center;font-size:19px;font-weight:700;background:rgba(255,255,255,.06); }
 .agri-brand strong { display:block;font-size:14px; }.agri-brand span { display:block;font-size:7px;line-height:1.25;letter-spacing:.8px;color:#b7cfc7;margin-top:3px; }.agri-sidebar-close { display:none;margin-left:auto;background:none;border:0;color:white;font-size:24px; }
-.agri-navigation { flex:1;padding:16px 12px;overflow:auto; }
+.agri-navigation {flex: 1;padding: 16px 12px;overflow-y: auto;overflow-x: hidden;scrollbar-width: none;}
 .agri-nav-group { margin-bottom:18px; }.agri-nav-group p { margin:0 10px 7px;color:#91aaa3;font-size:8px;font-weight:700;letter-spacing:.8px; }
 .agri-nav-link { width:100%;height:38px;border:0;border-radius:5px;background:none;color:#c9d8d3;display:flex;align-items:center;gap:12px;padding:0 12px;text-align:left;font-size:12px;margin:2px 0; }
 .agri-nav-link:hover { background:rgba(255,255,255,.06); }.agri-nav-link.is-active { background:#1c6a5e;color:white; }.agri-nav-link:disabled { opacity:.72;cursor:default; }.agri-nav-icon { width:15px;text-align:center;font-size:14px;color:#a8cbc1; }
 .agri-sidebar-bottom { border-top:1px solid rgba(255,255,255,.09); }.agri-settings { width:100%;height:42px;border:0;background:none;color:#b7cbc5;text-align:left;padding:0 20px;font-size:11px; }.agri-settings span { margin-right:10px; }.agri-user { height:64px;display:flex;align-items:center;gap:9px;padding:10px 16px;background:rgba(0,0,0,.05); }.agri-avatar { width:34px;height:34px;border-radius:50%;background:#dbe7a9;color:#28564c;display:grid;place-items:center;font-size:10px;font-weight:700; }.agri-user strong,.agri-user span { display:block; }.agri-user strong { font-size:10px; }.agri-user div span { font-size:7px;color:#a9bfba;margin-top:3px; }.agri-user-chevron { margin-left:auto!important;font-size:9px!important; }
-.agri-main { margin-left:288px;min-height:100vh;background:#f7f9f6; }.agri-topbar { height:64px;position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid #dfe6e1;display:flex;align-items:center;justify-content:space-between;padding:0 32px; }
+.agri-main { margin-left:var(--sidebar-width, 288px);min-height:100vh;background:#f7f9f6; }.agri-topbar { height:64px;position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);border-bottom:1px solid #dfe6e1;display:flex;align-items:center;justify-content:space-between;padding:0 32px; }
 .agri-topbar-location,.agri-topbar-tools { display:flex;align-items:center;gap:10px; }.agri-location-pill,.agri-weather-pill,.agri-model-pill { height:36px;border:1px solid #e2e8e4;border-radius:5px;background:#fff;display:flex;align-items:center;font-size:9px; }.agri-location-pill { min-width:238px;padding:4px 10px;gap:8px;text-align:left; }.agri-location-pill strong,.agri-location-pill small { display:block; }.agri-location-pill strong { font-size:9px; }.agri-location-pill small { color:#8a9690;font-size:7px; }.agri-pin { color:#6b9c87; }.agri-chevron { margin-left:auto;color:#89978f; }.agri-weather-pill { color:#68776f;padding:0 10px; }.agri-weather-pill>span { color:#e1aa39;margin-right:5px; }.agri-model-pill { color:#60776d;padding:0 9px; }.agri-status-dot { width:7px;height:7px;border-radius:50%;background:#72b77b;margin-right:5px; }
 .agri-menu-toggle { display:none;width:32px;height:32px;border:0;background:none; }.agri-menu-toggle span { display:block;width:16px;height:1.5px;background:#1d3d35;margin:3px; }.agri-search { width:260px;height:36px;border:1px solid #e1e7e3;border-radius:5px;display:flex;align-items:center;padding:0 9px;gap:8px;color:#8a978f; }.agri-search input { width:100%;border:0;outline:0;font-size:9px;background:transparent; }.agri-search kbd { font-size:8px;border:1px solid #e4e9e6;border-radius:3px;padding:2px 4px; }.agri-notification { border:0;background:none;color:#718178;position:relative;font-size:16px; }.agri-notification i { position:absolute;right:5px;top:2px;width:5px;height:5px;border-radius:50%;background:#bf5e55; }
 .agri-nav-scrim { display:none; }.agri-page-wrap { min-height:calc(100vh - 110px); }.agri-footer { height:46px;border-top:1px solid #e1e7e3;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 32px;color:#829087;font-size:8px; }
@@ -292,4 +293,29 @@ button { cursor:pointer; }
   .matrix-row { grid-template-columns: 1.25fr repeat(3,minmax(110px,1fr)); }
   .settings-fields,.threshold-grid { grid-template-columns: 1fr; }
   .reset-panel { align-items: flex-start; flex-direction: column; }
+}
+
+.agri-sidebar-resizer {
+  position: absolute;
+  top: 0;
+  right: -3px;
+  width: 6px;
+  height: 100%;
+  cursor: ew-resize;
+  touch-action: none;
+  z-index: 50;
+}
+
+.agri-sidebar-resizer:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+@media (max-width: 900px) {
+  .agri-sidebar {
+    width: 288px;
+  }
+
+  .agri-sidebar-resizer {
+    display: none;
+  }
 }
