@@ -1,3 +1,5 @@
+import { useRef } from 'react'
+
 const navigation = [
   {
     label: 'MAIN MENU',
@@ -19,6 +21,38 @@ const navigation = [
 ]
 
 function Navbar({ page, onNavigate, isOpen, onClose }) {
+  const dragRef = useRef(null)
+
+  const handlePointerDown = (e) => {
+    if (window.innerWidth <= 900) return
+
+    dragRef.current = {
+      startX: e.clientX,
+      startWidth: document.querySelector('.agri-sidebar').getBoundingClientRect().width,
+    }
+
+    e.currentTarget.setPointerCapture(e.pointerId)
+  }
+
+  const handlePointerMove = (e) => {
+    if (!dragRef.current) return
+
+    const diff = e.clientX - dragRef.current.startX
+    const newWidth = Math.min(
+      420,
+      Math.max(220, dragRef.current.startWidth + diff)
+    )
+
+    document.documentElement.style.setProperty(
+      '--sidebar-width',
+      `${newWidth}px`
+    )
+  }
+
+  const handlePointerUp = () => {
+    dragRef.current = null
+  }
+
   return (
     <aside className={`agri-sidebar${isOpen ? ' agri-sidebar--open' : ''}`}>
       <div className="agri-brand">
@@ -69,6 +103,17 @@ function Navbar({ page, onNavigate, isOpen, onClose }) {
           <span className="agri-user-chevron">⌃</span>
         </div>
       </div>
+
+      <div
+        className="agri-sidebar-resizer"
+        role="separator"
+        aria-label="Resize sidebar"
+        aria-orientation="vertical"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+      />
     </aside>
   )
 }

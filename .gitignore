@@ -1,0 +1,18 @@
+﻿# Python cache
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Environment variables
+.env
+
+# Experimental dataset
+BE/AI/data/*.csv
+
+# Trained model artifacts
+BE/AI/models/*.pkl
+BE/AI/models/*.joblib
