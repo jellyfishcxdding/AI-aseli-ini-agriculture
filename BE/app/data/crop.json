@@ -1,0 +1,124 @@
+{
+  "crops": [
+    {
+      "id": "sorghum_g42",
+      "name": "Sorghum",
+      "variety": "Hybrid G-42",
+      "scientific_name": "Sorghum bicolor",
+      "water_requirement": "Low",
+      "optimal_ph": {
+        "min": 5.8,
+        "max": 7.2
+      },
+      "optimal_temperature_c": {
+        "min": 20,
+        "max": 32
+      },
+      "optimal_humidity_percent": {
+        "min": 40,
+        "max": 75
+      },
+      "seasonal_water_demand_mm": 380,
+      "nitrogen_requirement_kg_ha": 110,
+      "days_to_maturity": {
+        "min": 112,
+        "max": 120
+      },
+      "heat_stress_threshold_c": 37,
+      "description": "Drought-resilient cereal suited to dry conditions and elevated atmospheric stress.",
+      "risk": "Low Risk",
+      "estimated_yield_t_ha": 6.84,
+      "estimated_margin_usd_ha": 1410
+    },
+    {
+      "id": "soybean_pioneer94y",
+      "name": "Soybean",
+      "variety": "Pioneer 94Y",
+      "scientific_name": "Glycine max",
+      "water_requirement": "Medium",
+      "optimal_ph": {
+        "min": 6.0,
+        "max": 6.8
+      },
+      "optimal_temperature_c": {
+        "min": 20,
+        "max": 30
+      },
+      "optimal_humidity_percent": {
+        "min": 45,
+        "max": 80
+      },
+      "seasonal_water_demand_mm": 450,
+      "nitrogen_requirement_kg_ha": 30,
+      "days_to_maturity": {
+        "min": 105,
+        "max": 115
+      },
+      "heat_stress_threshold_c": 33,
+      "description": "Nitrogen-fixing legume with strong performance under balanced moisture and moderate temperatures.",
+      "risk": "Low–Med Risk",
+      "estimated_yield_t_ha": 3.42,
+      "estimated_margin_usd_ha": 1285
+    },
+    {
+      "id": "maize_dkc",
+      "name": "Maize",
+      "variety": "DKC Drought-Tol",
+      "scientific_name": "Zea mays",
+      "water_requirement": "High",
+      "optimal_ph": {
+        "min": 6.0,
+        "max": 7.0
+      },
+      "optimal_temperature_c": {
+        "min": 18,
+        "max": 30
+      },
+      "optimal_humidity_percent": {
+        "min": 45,
+        "max": 75
+      },
+      "seasonal_water_demand_mm": 560,
+      "nitrogen_requirement_kg_ha": 175,
+      "days_to_maturity": {
+        "min": 122,
+        "max": 130
+      },
+      "heat_stress_threshold_c": 32,
+      "description": "High-tonnage cereal with strong yield potential but greater sensitivity to flowering dry spells.",
+      "risk": "Moderate Risk",
+      "estimated_yield_t_ha": 8.9,
+      "estimated_margin_usd_ha": 1190
+    },
+    {
+      "id": "chickpea_cover",
+      "name": "Chickpea",
+      "variety": "Cover Rotation",
+      "scientific_name": "Cicer arietinum",
+      "water_requirement": "Low",
+      "optimal_ph": {
+        "min": 5.5,
+        "max": 7.5
+      },
+      "optimal_temperature_c": {
+        "min": 15,
+        "max": 30
+      },
+      "optimal_humidity_percent": {
+        "min": 40,
+        "max": 70
+      },
+      "seasonal_water_demand_mm": 320,
+      "nitrogen_requirement_kg_ha": 25,
+      "days_to_maturity": {
+        "min": 95,
+        "max": 110
+      },
+      "heat_stress_threshold_c": 35,
+      "description": "Low-water rotation option with nitrogen-fixing characteristics and good drought resilience.",
+      "risk": "Low Risk",
+      "estimated_yield_t_ha": 2.16,
+      "estimated_margin_usd_ha": 980
+    }
+  ]
+}

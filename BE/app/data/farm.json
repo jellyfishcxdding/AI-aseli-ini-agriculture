@@ -1,0 +1,70 @@
+{
+  "farm": {
+    "id": "farm_001",
+    "name": "Green Valley Farm",
+    "operator": "Marcus Vance",
+    "zone": "Sector 4B",
+    "region": "Central Highlands",
+    "units": "metric"
+  },
+  "plots": [
+    {
+      "id": 12,
+      "name": "Plot 12",
+      "area_ha": 24.0,
+      "soil_type": "Loam",
+      "soil_ph": 6.4,
+      "nitrogen_kg_ha": 140,
+      "phosphorus_kg_ha": 42,
+      "potassium_kg_ha": 85,
+      "soil_moisture_percent": 34.8,
+      "current_crop": "Sorghum",
+      "crop_variety": "Hybrid G-42"
+    },
+    {
+      "id": 8,
+      "name": "Plot 08",
+      "area_ha": 18.5,
+      "soil_type": "Loam",
+      "soil_ph": 6.4,
+      "nitrogen_kg_ha": 125,
+      "phosphorus_kg_ha": 38,
+      "potassium_kg_ha": 78,
+      "soil_moisture_percent": 32.5,
+      "current_crop": "Soybean",
+      "crop_variety": "Pioneer 94Y"
+    },
+    {
+      "id": 15,
+      "name": "Plot 15",
+      "area_ha": 16.0,
+      "soil_type": "Clay Loam",
+      "soil_ph": 6.7,
+      "nitrogen_kg_ha": 155,
+      "phosphorus_kg_ha": 45,
+      "potassium_kg_ha": 90,
+      "soil_moisture_percent": 35.2,
+      "current_crop": "Maize",
+      "crop_variety": "DKC Drought-Tol"
+    },
+    {
+      "id": 4,
+      "name": "Plot 04",
+      "area_ha": 10.0,
+      "soil_type": "Loam",
+      "soil_ph": 6.2,
+      "nitrogen_kg_ha": 105,
+      "phosphorus_kg_ha": 40,
+      "potassium_kg_ha": 72,
+      "soil_moisture_percent": 31.8,
+      "current_crop": "Chickpea",
+      "crop_variety": "Cover Rotation"
+    }
+  ],
+  "weather": {
+    "temperature_c": 24.2,
+    "humidity_percent": 68,
+    "rainfall_28_day_mm": 114,
+    "rainfall_baseline_mm": 1100
+  }
+}
